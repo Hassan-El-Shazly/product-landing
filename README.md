@@ -4,6 +4,8 @@ A practice project for learning HTML and CSS. FizzUp is a made-up soda brand; th
 
 **Live:** https://hassan-el-shazly.github.io/product-landing/
 
+![Screenshot of the FizzUp landing page: the headline and the CSS-only can](screenshot.jpg)
+
 ## What is in it
 - A can drawn with CSS only (shapes, `border-radius`, `box-shadow`, a floating animation)
 - A flavor picker: three buttons re-color the whole page
@@ -11,6 +13,7 @@ A practice project for learning HTML and CSS. FizzUp is a made-up soda brand; th
 - Photo section with offset "sticker" shadows
 - A nutrition-style label built with an HTML `<table>`
 - Responsive layout with a mobile menu, respects `prefers-reduced-motion`
+- The flavor buttons expose the chosen one with `aria-pressed` for screen readers
 
 ## What it teaches
 - CSS custom properties: `html[data-flavor='citrus']` swaps four variables and everything follows
