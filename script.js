@@ -18,8 +18,12 @@ const desc = document.getElementById('flavor-desc');
 
 buttons.forEach((btn) => {
   btn.addEventListener('click', () => {
-    buttons.forEach((b) => b.classList.remove('active'));
+    buttons.forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
     btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
 
     const flavor = btn.dataset.flavor;
     document.documentElement.dataset.flavor = flavor;
