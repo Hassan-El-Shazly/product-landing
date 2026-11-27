@@ -1,63 +1,61 @@
-// FizzUp - the small JavaScript parts
-// 1. Flavor picker: switches ONE attribute (data-flavor) and updates some text.
-//    All the colors are CSS variables that react to that attribute.
-// 2. Mobile menu toggle
-// 3. Reveal on scroll
+// FizzUp - the small JavaScript parts.
+// 1. Flavor picker: one attribute on <html> (data-flavor) changes the colors of
+//    the whole page, because the CSS colors are variables that read that attribute.
+// 2. Mobile menu open and close
+// 3. Sections fade in when they scroll into view
 
 // ----- 1. Flavor picker -----
-const descriptions = {
-  berry: 'Dark blackcurrant and blueberry, with a sharp finish. Best over ice.',
-  citrus: 'Lemon, orange and a little grapefruit. Bright, sour, wide awake.',
-  melon: 'Watermelon with a hint of mint. Tastes like a hot afternoon, in a good way.',
-};
-
-const buttons = document.querySelectorAll('.flavor-btn');
-const word = document.getElementById('flavor-word');
+const flavorButtons = document.querySelectorAll('.flavor-btn');
+const heroWord = document.getElementById('flavor-word');
 const canFlavor = document.getElementById('can-flavor');
-const desc = document.getElementById('flavor-desc');
+const flavorDescription = document.getElementById('flavor-desc');
 
-buttons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    buttons.forEach((b) => {
-      b.classList.remove('active');
-      b.setAttribute('aria-pressed', 'false');
+// Everything one flavor needs (color name, big word, can label, description)
+// lives on its own button in data-* attributes, so the HTML is the only list.
+flavorButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    // Mark the clicked flavor as the chosen one: for the styling and for screen readers.
+    flavorButtons.forEach((other) => {
+      const chosen = other === button;
+      other.classList.toggle('active', chosen);
+      other.setAttribute('aria-pressed', chosen);
     });
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed', 'true');
 
-    const flavor = btn.dataset.flavor;
-    document.documentElement.dataset.flavor = flavor;
-    word.textContent = btn.dataset.word;
-    canFlavor.textContent = btn.dataset.name;
-    desc.textContent = descriptions[flavor];
+    document.documentElement.dataset.flavor = button.dataset.flavor;
+    heroWord.textContent = button.dataset.word;
+    canFlavor.textContent = button.dataset.name;
+    flavorDescription.textContent = button.dataset.desc;
   });
 });
 
 // ----- 2. Mobile menu -----
-const toggle = document.getElementById('menu-toggle');
+const menuButton = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 
-toggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', open);
-});
-navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    toggle.setAttribute('aria-expanded', false);
-  });
+// One place that opens or closes the menu, used by the button and by the links.
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', open);
+}
+
+menuButton.addEventListener('click', () => {
+  setMenu(!navLinks.classList.contains('open'));
 });
 
-// ----- 3. Reveal on scroll -----
-const observer = new IntersectionObserver(
+navLinks.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setMenu(false));
+});
+
+// ----- 3. Fade in on scroll -----
+const revealWatcher = new IntersectionObserver(
   (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      revealWatcher.unobserve(entry.target);
+    }
   },
   { threshold: 0.12 }
 );
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+document.querySelectorAll('.reveal').forEach((el) => revealWatcher.observe(el));
