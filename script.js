@@ -1,17 +1,31 @@
-// ===== FizzUp - small JavaScript touches =====
-// 1. Flavor picker: changes data-flavor on <html>, CSS variables do the rest
+// FizzUp - the small JavaScript parts
+// 1. Flavor picker: switches ONE attribute (data-flavor) and updates some text.
+//    All the colors are CSS variables that react to that attribute.
 // 2. Mobile menu toggle
-// 3. Reveal on scroll (IntersectionObserver)
+// 3. Reveal on scroll
 
 // ----- 1. Flavor picker -----
-// All the color logic lives in CSS. JavaScript only switches one attribute.
-const flavorButtons = document.querySelectorAll('.flavor-btn');
+const descriptions = {
+  berry: 'Dark blackcurrant and blueberry, with a sharp finish. Best over ice.',
+  citrus: 'Lemon, orange and a little grapefruit. Bright, sour, wide awake.',
+  melon: 'Watermelon with a hint of mint. Tastes like a hot afternoon, in a good way.',
+};
 
-flavorButtons.forEach((btn) => {
+const buttons = document.querySelectorAll('.flavor-btn');
+const word = document.getElementById('flavor-word');
+const canFlavor = document.getElementById('can-flavor');
+const desc = document.getElementById('flavor-desc');
+
+buttons.forEach((btn) => {
   btn.addEventListener('click', () => {
-    flavorButtons.forEach((b) => b.classList.remove('active'));
+    buttons.forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
-    document.documentElement.dataset.flavor = btn.dataset.flavor;
+
+    const flavor = btn.dataset.flavor;
+    document.documentElement.dataset.flavor = flavor;
+    word.textContent = btn.dataset.word;
+    canFlavor.textContent = btn.dataset.name;
+    desc.textContent = descriptions[flavor];
   });
 });
 
@@ -20,14 +34,13 @@ const toggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 
 toggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  toggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+  const open = navLinks.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
 });
-
 navLinks.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
-    toggle.textContent = '☰';
+    toggle.setAttribute('aria-expanded', false);
   });
 });
 
@@ -41,7 +54,6 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.15 }
+  { threshold: 0.12 }
 );
-
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));

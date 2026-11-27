@@ -1,23 +1,24 @@
-# FizzUp - Product Landing Page
+# FizzUp - product landing page
 
-A practice project I built to get better at HTML and CSS. FizzUp is a fictional soda brand, and the can on the page is drawn with pure CSS (no images).
+A practice project for learning HTML and CSS. FizzUp is a made-up soda brand; the numbers on the label are sample values.
 
-## What it does
-- Landing page for a fictional soda: navbar, hero, flavor picker, features, price/buy section, footer
-- A soda can built entirely from CSS gradients, border-radius and box-shadow
-- Animated bubbles rising next to the can (CSS keyframes)
-- Flavor picker that re-themes the whole page (berry / citrus / melon)
-- Responsive layout with a mobile menu
+**Live:** https://hassan-el-shazly.github.io/product-landing/
+
+## What is in it
+- A can drawn with CSS only (shapes, `border-radius`, `box-shadow`, a floating animation)
+- A flavor picker: three buttons re-color the whole page
+- Scrolling marquee strip (a CSS animation, no JavaScript)
+- Photo section with offset "sticker" shadows
+- A nutrition-style label built with an HTML `<table>`
+- Responsive layout with a mobile menu, respects `prefers-reduced-motion`
 
 ## What it teaches
-- CSS custom properties (variables) and re-theming with one `data-*` attribute
-- Drawing shapes with CSS (gradients, `border-radius`, `box-shadow`)
-- CSS keyframe animations (`float`, `rise`)
-- A little JavaScript: switching one attribute and letting CSS do the work, class toggling, `IntersectionObserver`
+- CSS custom properties: `html[data-flavor='citrus']` swaps four variables and everything follows
+- Keyframe animations (float, bubbles, marquee) and `transform`
+- Grid and flexbox, and when to use a table for real tabular data
+- JavaScript basics: `dataset`, `classList`, event listeners, `IntersectionObserver`
 
-## Files
-- `index.html` - page structure
-- `style.css` - all styling, the CSS can and animations
-- `script.js` - flavor switcher, mobile menu, scroll reveal (commented)
+## Credits
+Photos from [Unsplash](https://unsplash.com), free to use under the [Unsplash License](https://unsplash.com/license). Fonts: Anton and Manrope from Google Fonts.
 
 Built by Hassan El Shazly as a learning project.
