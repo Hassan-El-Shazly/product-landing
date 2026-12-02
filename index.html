@@ -9,19 +9,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="navbar">
     <a href="#home" class="logo">FIZZUP</a>
-    <nav id="nav-links" class="nav-links">
+    <nav id="nav-links" class="nav-links" aria-label="Main">
       <a href="#flavors">Flavors</a>
       <a href="#glass">In the glass</a>
       <a href="#label">The label</a>
       <a href="#buy" class="nav-cta">Find a can</a>
     </nav>
-    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span></button>
   </header>
+
+  <main id="main">
 
   <section id="home" class="hero">
     <div class="hero-copy">
@@ -86,11 +91,11 @@
     <div class="label-wrap">
       <table class="label reveal">
         <caption>Per 330 ml can (sample values for this demo)</caption>
-        <tr><th>Fruit juice</th><td>20%</td></tr>
-        <tr><th>Sugar</th><td>9 g</td></tr>
-        <tr><th>Calories</th><td>45 kcal</td></tr>
-        <tr><th>Colors</th><td>from fruit</td></tr>
-        <tr><th>Caffeine</th><td>0 mg</td></tr>
+        <tr><th scope="row">Fruit juice</th><td>20%</td></tr>
+        <tr><th scope="row">Sugar</th><td>9 g</td></tr>
+        <tr><th scope="row">Calories</th><td>45 kcal</td></tr>
+        <tr><th scope="row">Colors</th><td>from fruit</td></tr>
+        <tr><th scope="row">Caffeine</th><td>0 mg</td></tr>
       </table>
       <ol class="steps reveal">
         <li><b>01</b> Chill the can for two hours.</li>
@@ -108,6 +113,8 @@
       <p class="price">15 EGP</p>
     </div>
   </section>
+
+  </main>
 
   <footer class="footer">
     <p>FizzUp is a fictional brand. A practice project by Hassan El Shazly, built with HTML, CSS and a little JavaScript.</p>
