@@ -6,16 +6,13 @@ A one-page site for a made-up sparkling soda, built to practise HTML, CSS and a 
 
 ![Screenshot: the FizzUp headline and the soda can](screenshot.jpg)
 
-*Screenshot note: `screenshot.jpg` shows the first screen in the berry flavor. Take a new one when the hero changes.*
-
 FizzUp isn't a real brand. The name, the flavors, the label numbers and the price are all made up.
 
 ## What's on the page
 - A bold headline and the can, in the first screen
-- Three flavors. Picking one sets `data-flavor` on `<html>`, and a few CSS variables recolor the whole page, the can included
+- Three flavors. Picking one sets `data-flavor` on `<html>`, and four CSS variables recolor the whole page, the can included
 - A label table, a scrolling marquee and a mobile menu
-- Semantic HTML, a skip link, `aria-pressed` on the flavor buttons, and `prefers-reduced-motion` turns the animations off
-- Colors checked for contrast in all three flavors
+- Semantic HTML, `aria-pressed` on the flavor buttons, and `prefers-reduced-motion` turns the animations off
 
 ## How to run it
 
